@@ -8,7 +8,7 @@ Please choose versions by [Semantic Versioning](http://semver.org/).
 * MINOR version when you add functionality in a backwards-compatible manner, and
 * PATCH version when you make backwards-compatible bug fixes.
 
-## Unreleased
+## v0.7.0
 
 - fix(k8s): Service port 9090 → 8080, matching the app, probes and `containerPort`
 - fix(docker): commit `uv.lock` instead of ignoring it; the Dockerfile copies it, so a fresh clone could not build the image
