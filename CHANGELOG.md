@@ -17,6 +17,7 @@ Please choose versions by [Semantic Versioning](http://semver.org/).
 - fix(k8s): pull `bborbe/python-skeleton` in Deployment and StatefulSet, the image name the build tags
 - fix(k8s): render with `teamvault-cli config parse` instead of the retired `teamvault-config-parser`
 - fix(k8s): supply every templated variable: `NAMESPACE` and `SENTRY_DSN_KEY` in `example.env`, `BRANCH` and `RANDOM` from `Makefile.k8s`
+- fix(k8s): start the Deployment and StatefulSet args with `skeleton`; `args` replaces the image's `CMD`, so the container exited 127 (`exec: serve: not found`)
 - docs(k8s): explain the intentional `replicas: 0` in the example Deployment and StatefulSet
 
 ## v0.6.1
