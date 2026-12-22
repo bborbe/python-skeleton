@@ -1,0 +1,11 @@
+# Allowlist: only what the Dockerfile copies reaches the build context, so .env,
+# .git and .venv can never end up in an image. Add an entry with every new COPY.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src/
+!entrypoint.sh
+**/__pycache__
+**/*.py[cod]
+**/.DS_Store

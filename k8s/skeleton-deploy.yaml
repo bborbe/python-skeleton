@@ -10,6 +10,7 @@ metadata:
     keel.sh/pollSchedule: "@every 1m"
     random: '{{ "RANDOM" | env }}'
 spec:
+  # Example only: pick Deployment or StatefulSet, delete the other, set replicas to 1.
   replicas: 0
   selector:
     matchLabels:
@@ -54,7 +55,7 @@ spec:
                   name: skeleton
             - name: KAFKA_BROKERS
               value: '{{ "KAFKA_BROKERS" | env }}'
-          image: '{{"DOCKER_REGISTRY" | env}}/python-skeleton:{{"BRANCH" | env}}'
+          image: '{{"DOCKER_REGISTRY" | env}}/bborbe/python-skeleton:{{"BRANCH" | env}}'
           imagePullPolicy: Always
           livenessProbe:
             failureThreshold: 5

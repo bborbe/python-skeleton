@@ -8,6 +8,17 @@ Please choose versions by [Semantic Versioning](http://semver.org/).
 * MINOR version when you add functionality in a backwards-compatible manner, and
 * PATCH version when you make backwards-compatible bug fixes.
 
+## Unreleased
+
+- fix(k8s): Service port 9090 → 8080, matching the app, probes and `containerPort`
+- fix(docker): commit `uv.lock` instead of ignoring it; the Dockerfile copies it, so a fresh clone could not build the image
+- fix: read `BUILD_GIT_VERSION` / `BUILD_GIT_COMMIT` in `Config` (fields renamed to `build_git_version` / `build_git_commit`), the names the Dockerfile sets; the version always showed `dev`
+- fix(docker): add an allowlist `.dockerignore`
+- fix(k8s): pull `bborbe/python-skeleton` in Deployment and StatefulSet, the image name the build tags
+- fix(k8s): render with `teamvault-cli config parse` instead of the retired `teamvault-config-parser`
+- fix(k8s): supply every templated variable: `NAMESPACE` and `SENTRY_DSN_KEY` in `example.env`, `BRANCH` and `RANDOM` from `Makefile.k8s`
+- docs(k8s): explain the intentional `replicas: 0` in the example Deployment and StatefulSet
+
 ## v0.6.1
 
 - fix(ci): install Trivy from a `signed-by` keyring instead of the removed `apt-key`. The `Install Trivy` step died with `sudo: 'apt-key': command not found` on the current Ubuntu runner image, failing every PR's required `test` check before any code compiled.

@@ -20,7 +20,7 @@ def test_create_app_returns_fastapi(config: Config) -> None:
     app = create_app(config)
     assert isinstance(app, FastAPI)
     assert app.title == "skeleton"
-    assert app.version == config.build_version
+    assert app.version == config.build_git_version
 
 
 def test_create_app_stores_config_in_state(config: Config) -> None:

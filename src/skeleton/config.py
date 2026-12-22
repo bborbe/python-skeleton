@@ -26,18 +26,15 @@ class Config(BaseSettings):
     )
 
     # Build metadata
-    build_version: str = Field(
+    build_git_version: str = Field(
         default="dev",
-        alias="BUILD_VERSION",
         description="Build version from CI/CD",
     )
-    build_commit: str = Field(
+    build_git_commit: str = Field(
         default="none",
-        alias="BUILD_COMMIT",
         description="Git commit hash",
     )
     build_date: str = Field(
         default="unknown",
-        alias="BUILD_DATE",
         description="Build date",
     )
