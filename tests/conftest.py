@@ -11,7 +11,7 @@ def config() -> Config:
     return Config(
         kafka_brokers="localhost:9092",
         sentry_dsn="",
-        build_version="test",
-        build_commit="abc123",
+        build_git_version="test",
+        build_git_commit="abc123",
         build_date="2024-01-01",
     )

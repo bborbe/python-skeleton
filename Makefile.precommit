@@ -52,8 +52,8 @@ audit: sync
 # Same invocation as go-skeleton and node-skeleton, so behaviour is consistent
 # across languages -- only --skip-dirs differs.
 #
-# Depends on sync because uv.lock is gitignored: without it trivy finds no
-# Python manifest and silently reports zero dependency vulnerabilities.
+# uv.lock is committed. Depends on sync so a lock that is stale against
+# pyproject.toml is refreshed first and trivy scans what actually gets installed.
 trivy: sync
 	trivy fs \
 	--db-repository ghcr.io/aquasecurity/trivy-db \

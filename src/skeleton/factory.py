@@ -35,7 +35,7 @@ def create_app(config: Config) -> FastAPI:
     """
     app = FastAPI(
         title="skeleton",
-        version=config.build_version,
+        version=config.build_git_version,
         description="Python project skeleton with FastAPI and Kafka",
     )
 

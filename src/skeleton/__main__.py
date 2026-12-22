@@ -75,7 +75,7 @@ def cmd_serve(args: argparse.Namespace) -> None:
         logger.info("Sentry initialized")
 
     logger.info(f"Starting server: host={args.host}, port={args.port}")
-    logger.info(f"Build: version={config.build_version}, commit={config.build_commit}")
+    logger.info(f"Build: version={config.build_git_version}, commit={config.build_git_commit}")
 
     app = create_app(config)
     uvicorn.run(app, host=args.host, port=args.port, log_level=args.log_level.lower())
@@ -85,8 +85,8 @@ def cmd_version() -> None:
     """Print version information."""
     config = Config()
     print(f"skeleton {__version__}")
-    print(f"  build version: {config.build_version}")
-    print(f"  build commit:  {config.build_commit}")
+    print(f"  build version: {config.build_git_version}")
+    print(f"  build commit:  {config.build_git_commit}")
     print(f"  build date:    {config.build_date}")
 
 

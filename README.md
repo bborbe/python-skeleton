@@ -50,6 +50,21 @@ Environment variables (or `.env` file):
 | `LOG_LEVEL` | `INFO` | Logging level |
 | `KAFKA_BROKERS` | `localhost:9092` | Kafka brokers |
 | `SENTRY_DSN` | `` | Sentry DSN (optional) |
+| `BUILD_GIT_VERSION` | `dev` | Build version (set by the Docker build) |
+| `BUILD_GIT_COMMIT` | `none` | Git commit (set by the Docker build) |
+| `BUILD_DATE` | `unknown` | Build date (set by the Docker build) |
+
+Variables templated in `k8s/`:
+
+| Variable | Source | Description |
+|----------|--------|-------------|
+| `DOCKER_REGISTRY` | `example.env` | Registry the image is pushed to and pulled from |
+| `NAMESPACE` | `example.env` | Target namespace |
+| `LOG_LEVEL` | `example.env` | Passed as `--log-level` |
+| `KAFKA_BROKERS` | `example.env` | Kafka brokers |
+| `SENTRY_DSN_KEY` | `example.env` | TeamVault key of the Sentry DSN entry (not the DSN itself) |
+| `BRANCH` | `Makefile.variables` | Image tag, derived from the git branch |
+| `RANDOM` | `Makefile.k8s` | Fresh per apply, forces a rollout |
 
 ## Development
 
@@ -79,7 +94,7 @@ make trivy
 
 `pip-audit` scans the fully-resolved, hashed dependency set exported from `uv.lock`, so it covers the exact transitive tree that gets installed. Unlike node-skeleton's `npm audit --audit-level=high`, there is **no severity threshold**: PyPI advisories carry no reliable severity field, so there is nothing to threshold on. The gate fails on any known vulnerability — stricter than the Node gate, not weaker.
 
-`audit` and `trivy` both depend on `sync` because `uv.lock` is gitignored. Without that dependency a fresh clone would scan no Python manifest at all and report zero vulnerabilities — a silent pass, which is worse than no gate.
+`uv.lock` is committed, so a fresh clone builds the image and scans the same dependency tree. `audit` and `trivy` both depend on `sync`, which refreshes a lock that is stale against `pyproject.toml` before it is scanned; commit the updated `uv.lock` together with the `pyproject.toml` change.
 
 Static security analysis (the `gosec` analogue) is ruff's `S` ruleset — flake8-bandit, which is a port of bandit — rather than a separate `bandit` tool. Same rules, no second tool or config, and it runs in the existing `lint` pass. Two rules are suppressed with reasons in `pyproject.toml`: `S104` globally (binding `0.0.0.0` is correct for a containerised service) and `S101` for `tests/**` (`assert` is pytest's assertion mechanism).
 
